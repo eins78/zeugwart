@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Hardened runtime, resource access (is.ars.zeugwart.SIGN-003 turns the hardened runtime on): without this
+	     entitlement a hardened process's Calendar request is refused before TCC is asked, with no
+	     prompt and no error (measured 2026-10-12 on build 8/9: Reminders prompted, Calendar
+	     returned granted=false in 60 ms). Reminders and Files & Folders are not on that list. -->
+	<key>com.apple.security.personal-information.calendars</key>
+	<true/>
+</dict>
+</plist>

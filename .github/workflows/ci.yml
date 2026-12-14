@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Swift tools 6.2 (Package.swift) needs Xcode 26; the broker is macOS-only (EventKit,
+    # ServiceManagement, O_NOFOLLOW_ANY), so there is no Linux job.
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift build
+      # The unit tests include GateTests, which runs tests/gates.sh against the built modules.
+      - run: swift test
+      - run: tests/gates.sh
+      # Requirement ids cited in code and tests must exist in docs/spec.md.
+      - run: scripts/trace.sh
+      - run: scripts/scrub-check.sh

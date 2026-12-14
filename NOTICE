@@ -1,0 +1,9 @@
+Zeugwart
+Copyright 2026 Max Albrecht
+
+This product includes software developed by the owner and contributors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It depends on swift-system (https://github.com/apple/swift-system),
+Copyright Apple Inc. and the Swift project authors, licensed under the
+Apache License, Version 2.0.

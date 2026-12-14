@@ -1,0 +1,6 @@
+client	capability	id	target	verbs	caps
+agent	fs	notes	~/Documents/notes	list,stat,read,write,mkdir,remove,rename	
+agent	fs	vault	~/Library/Mobile Documents/iCloud~md~obsidian/Documents/vault	list,stat,read,write,mkdir,remove,rename	
+agent	fs	archive	~/Documents/archive	list,stat,read,write,mkdir,remove,rename	max_write_bytes=256MiB,max_entries=100000,max_root_bytes=50GiB
+agent	events	calendar	-	list	days<=14
+agent	events	reminders	-	list	due_days<=30

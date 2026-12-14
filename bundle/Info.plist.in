@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>zeugwart</string>
+	<key>CFBundleIdentifier</key>
+	<string>__BUNDLE_ID__</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>__APP_NAME__</string>
+	<key>CFBundleDisplayName</key>
+	<string>__APP_NAME__</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>__APP_NAME__ serves scoped file access to local agent clients. It opens only the roots its client table names.</string>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>__APP_NAME__ serves scoped file access to local agent clients. It opens only the roots its client table names.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>__APP_NAME__ reads calendar events for local agent clients. Read-only; nothing is written.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>__APP_NAME__ reads calendar events for local agent clients. Read-only; nothing is written.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>__APP_NAME__ reads incomplete reminders for local agent clients. Read-only; nothing is written.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>__APP_NAME__ reads incomplete reminders for local agent clients. Read-only; nothing is written.</string>
+	<key>ZeugwartAdminClient</key>
+	<string>__ADMIN_CLIENT__</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Max Albrecht</string>
+</dict>
+</plist>
