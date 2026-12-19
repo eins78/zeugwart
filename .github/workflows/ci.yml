@@ -19,7 +19,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: swift --version
       - run: swift build
       # The unit tests include GateTests, which runs tests/gates.sh against the built modules.
