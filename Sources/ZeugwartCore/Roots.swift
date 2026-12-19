@@ -272,12 +272,14 @@ public struct ForbiddenLocations: Sendable {
                     }
                     continue
                 }
-                // The folder that holds what the link leads to: the target itself for a folder.
+                // The folder that holds what the link leads to: the target itself for a folder. Cut at the last
+                // "/" byte: `lastIndex(of: "/")` on the String missed a "/" that a mark beside it joins into one
+                // Character, and named the folder above (is.ars.zeugwart.PATH-015).
                 let folder: String
                 if target.kind == .dir {
                     folder = target.realPath
-                } else if let slash = target.realPath.lastIndex(of: "/") {
-                    folder = slash == target.realPath.startIndex ? "/" : String(target.realPath[..<slash])
+                } else if let above = Paths.folder(of: target.realPath) {
+                    folder = above
                 } else {
                     problem(label(link), top: top); continue
                 }
