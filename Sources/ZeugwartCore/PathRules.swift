@@ -10,24 +10,35 @@ public enum RelativePath {
     public static let maxPathBytes = 4096
 
     /// Splits a request path into components. "" means the root itself.
+    ///
+    /// Every test is on the UTF-8 bytes, as the kernel reads the path. Swift's `hasPrefix`, `split` and `==` work on
+    /// Characters, and a "/" with a combining mark after it ("/\u{301}") or a prepended mark before it
+    /// ("\u{600}/") is part of one Character: such a path passed as relative, with its "..", "." and empty
+    /// components unsplit (is.ars.zeugwart.PATH-001, is.ars.zeugwart.PATH-008).
     public static func components(_ path: String) throws(BrokerError) -> [String] {
         if path.isEmpty { return [] }
-        guard path.utf8.count <= maxPathBytes else { throw BrokerError.refused("path too long") }
-        guard !path.hasPrefix("/") else { throw BrokerError.refused("path must be relative to the root") }
-        guard !path.utf8.contains(0) else { throw BrokerError.refused("path contains NUL") }
+        let bytes = path.utf8
+        guard bytes.count <= maxPathBytes else { throw BrokerError.refused("path too long") }
+        guard bytes.first != slash else { throw BrokerError.refused("path must be relative to the root") }
+        guard !bytes.contains(0) else { throw BrokerError.refused("path contains NUL") }
         guard !path.unicodeScalars.contains(where: { $0.value < 0x20 || $0.value == 0x7F }) else {
             throw BrokerError.refused("path contains a control character")
         }
         var out: [String] = []
-        for part in path.split(separator: "/", omittingEmptySubsequences: false) {
-            let s = String(part)
-            guard !s.isEmpty else { throw BrokerError.refused("empty path component") }
-            guard s != "." && s != ".." else { throw BrokerError.refused("'.' and '..' are not allowed") }
-            guard s.utf8.count <= maxComponentBytes else { throw BrokerError.refused("path component too long") }
-            out.append(s)
+        for part in bytes.split(separator: slash, omittingEmptySubsequences: false) {
+            guard !part.isEmpty else { throw BrokerError.refused("empty path component") }
+            guard !part.elementsEqual([dot]) && !part.elementsEqual([dot, dot]) else {
+                throw BrokerError.refused("'.' and '..' are not allowed")
+            }
+            guard part.count <= maxComponentBytes else { throw BrokerError.refused("path component too long") }
+            // A split at an ASCII byte never cuts a UTF-8 sequence, so the decoding gives back the same bytes.
+            out.append(String(decoding: part, as: UTF8.self))
         }
         return out
     }
+
+    private static let slash = UInt8(ascii: "/")
+    private static let dot = UInt8(ascii: ".")
 }
 
 /// A parent directory descriptor plus the leaf name an operation targets.
