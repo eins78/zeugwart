@@ -385,8 +385,8 @@ struct PathModel {
                 try FsCapability.write(root: root, path: path, data: Array("new".utf8), mtimeNs: nil, ifAbsent: false) }),
             ("fs.mkdir", { () throws(BrokerError) in try FsCapability.makeDirectory(root: root, path: path) }),
             ("fs.remove", { () throws(BrokerError) in try FsCapability.remove(root: root, path: path) }),
-            ("fs.move from", { () throws(BrokerError) in try FsCapability.renamePath(root: root, from: path, to: "moved") }),
-            ("fs.move to", { () throws(BrokerError) in try FsCapability.renamePath(root: root, from: "kept", to: path) }),
+            ("fs.rename from", { () throws(BrokerError) in try FsCapability.renamePath(root: root, from: path, to: "moved") }),
+            ("fs.rename to", { () throws(BrokerError) in try FsCapability.renamePath(root: root, from: "kept", to: path) }),
         ]
         for (verb, call) in calls {
             let answer = PathPropertyTests.answer(call)
