@@ -148,7 +148,7 @@ public enum Paths {
     /// realpath(3) does: links in the middle of a path and links a link leads to alike.
     public static func linkFolders(absolutePath: String) throws(Errno) -> [String] {
         var folders: [String] = []
-        var pending = Array(absolutePath.split(separator: "/").map(String.init).reversed())
+        var pending = Array(byteComponents(absolutePath).reversed())
         var real: [String] = []
         var links = 0
         while let c = pending.popLast() {
@@ -173,10 +173,27 @@ public enum Paths {
 #endif
             guard n >= 0 else { throw Errno(rawValue: errno) }
             let destination = String(decoding: buffer[..<n].map { UInt8(bitPattern: $0) }, as: UTF8.self)
-            if destination.hasPrefix("/") { real = [] }
-            pending += destination.split(separator: "/").map(String.init).reversed()
+            if destination.utf8.first == slash { real = [] }
+            pending += byteComponents(destination).reversed()
         }
         return folders
+    }
+
+    private static let slash = UInt8(ascii: "/")
+
+    /// The components of a path between "/" bytes, empty ones dropped, as the kernel reads them. Swift's
+    /// `split(separator: "/")` works on Characters, and a "/" with a combining mark, a joiner or a spacing mark
+    /// after it, or a prepended mark before it, is part of one Character: the split left it inside a component.
+    public static func byteComponents(_ path: String) -> [String] {
+        path.utf8.split(separator: slash).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    /// The folder that holds `path`: everything before its last "/" byte, "/" for a top-level name, nil without a
+    /// "/". On bytes, for the reason `byteComponents` gives.
+    public static func folder(of path: String) -> String? {
+        guard let last = path.utf8.lastIndex(of: slash) else { return nil }
+        if last == path.utf8.startIndex { return "/" }
+        return String(decoding: path.utf8[..<last], as: UTF8.self)
     }
 
     /// What the symlink at `absolutePath` leads to, the kernel following the whole chain; nil when
