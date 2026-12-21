@@ -37,7 +37,9 @@ public enum AgentService {
         } catch {
             throw Error(description: "unregister failed: \(error)")
         }
-        return describe(s.status)
+        // The state after a successful unregister is `notRegistered`, which alone reads as "there was nothing to
+        // unregister" (build 19 and 21 installs); the answer says what was done.
+        return "unregistered (status now \(describe(s.status)))"
     }
 
     public static func status() throws(Error) -> String {
